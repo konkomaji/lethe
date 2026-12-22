@@ -1,0 +1,7 @@
+# build output
+Lethe.exe
+*.pdb
+selftest.txt
+# local reports from scripts/lethe.ps1 (contain your file names)
+scripts/logs/
+logs/

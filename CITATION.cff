@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use Lethe, please cite it as below."
+title: "Lethe: Forgets the Scratch, Keeps the Memory"
+abstract: >-
+  A Windows tray app that defends SSDs from AI coding-harness disk writes. It sorts harness data into
+  scratch, history and memory lifetime classes; routes scratch off the SSD, compresses history in place,
+  collapses duplicates, keeps a free-space reserve, and never touches memory or transcripts.
+type: software
+authors:
+  - family-names: Maji
+    given-names: Konko
+    website: "https://konkomaji.com"
+version: 1.0.0
+date-released: 2026-12-23
+license: MIT
+url: "https://konkomaji.com"
+repository-code: "https://github.com/konkomaji/lethe"
+keywords:
+  - claude-code
+  - cursor
+  - disk-cleanup
+  - ssd
+  - write-amplification
+  - ai-agents
+  - coding-agents
+  - agent-memory
+  - windows
