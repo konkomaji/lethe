@@ -20,15 +20,16 @@ using Microsoft.Win32;
 class Src { public string Name; public Color Col; public long Bytes; public Src(string n, Color c) { Name = n; Col = c; } }
 class DriveRow { public string Letter, Kind = "", Health = ""; public long Size, Free; }
 
-// Apple's spring model: damping ratio (1 = no overshoot) and response (seconds). Retargeting keeps velocity,
-// so any animation can be reversed mid-flight without a jump.
+// Apple's spring model with damping ratio 1 (no overshoot) and a response in seconds. Retargeting keeps velocity,
+// so any animation can reverse mid-flight without a jump. Uses the exact critically damped solution instead of
+// step integration, so a slow frame can never make it blow up.
 class Spring {
-  public double Value, Velocity, Target; readonly double damping, response;
-  public Spring(double v, double damping, double response) { Value = Target = v; this.damping = damping; this.response = response; }
+  public double Value, Velocity, Target; readonly double response;
+  public Spring(double v, double response) { Value = Target = v; this.response = response; }
   public bool Step(double dt) {
-    double w = 2 * Math.PI / response, a = -w * w * (Value - Target) - 2 * damping * w * Velocity;
-    Velocity += a * dt; Value += Velocity * dt;
-    if (Math.Abs(Value - Target) < 0.0005 && Math.Abs(Velocity) < 0.005) { Value = Target; Velocity = 0; return false; }
+    double w = 2 * Math.PI / response, x = Value - Target, c = Velocity + w * x, e = Math.Exp(-w * dt);
+    Value = Target + (x + c * dt) * e; Velocity = (Velocity - w * c * dt) * e;
+    if (double.IsNaN(Value) || (Math.Abs(Value - Target) < 0.0005 && Math.Abs(Velocity) < 0.005)) { Snap(); return false; }
     return true;
   }
   public bool Moving { get { return Value != Target || Velocity != 0; } }
@@ -76,10 +77,10 @@ class LethePanel : Form {
   int baseX, baseY, tab;
 
   // motion
-  readonly Spring open = new Spring(0, 1.0, 0.32);         // panel presence 0..1
-  readonly Spring seg = new Spring(0, 1.0, 0.30);          // segmented-control pill position
+  readonly Spring open = new Spring(0, 0.32);         // panel presence 0..1
+  readonly Spring seg = new Spring(0, 0.30);          // segmented-control pill position
   readonly Spring[] sw = new Spring[5];                    // switch knobs
-  readonly Spring press = new Spring(0, 1.0, 0.12);        // pressed-button scale 0..1
+  readonly Spring press = new Spring(0, 0.12);        // pressed-button scale 0..1
 
   // hit testing (rebuilt on every render)
   struct Hit { public RectangleF R; public int Id; }
@@ -108,7 +109,7 @@ class LethePanel : Form {
     fCap = Mk("", "Segoe UI", 11f); fCapS = Mk("SemiBold", "Segoe UI Semibold", 11f);
     srcs = new[] { new Src("Claude Code", C(0xFF9F6E)), new Src("Codex", C(0x0A84FF)), new Src("Gemini / Antigravity", C(0x64D2FF)),
                    new Src("Cursor", C(0xBF5AF2)), new Src("Agent browsers", C(0xFFD60A)), new Src("Other temp", C(0x8E8E93)) };
-    for (int i = 0; i < 5; i++) sw[i] = new Spring(0, 1.0, 0.25);
+    for (int i = 0; i < 5; i++) sw[i] = new Spring(0, 0.25);
 
     string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Lethe");
     string oldDir = Path.Combine(Path.GetDirectoryName(dir), "HarnessDiskGuard");
@@ -432,7 +433,8 @@ class LethePanel : Form {
     if (!IsHandleCreated) return;
     int pw = (int)Math.Ceiling((W + 2 * M) * S), ph = (int)Math.Ceiling((H + 2 * M) * S);
     using (var bmp = new Bitmap(pw, ph, PixelFormat.Format32bppPArgb)) {
-      using (var g = Graphics.FromImage(bmp)) Render(g);
+      try { using (var g = Graphics.FromImage(bmp)) Render(g); }
+      catch (ExternalException) { return; }   // a failed draw skips this frame; the tray guard keeps running
       double t = Math.Max(0, Math.Min(1, open.Value));
       IntPtr screen = GetDC(IntPtr.Zero), mem = CreateCompatibleDC(screen), hb = bmp.GetHbitmap(Color.FromArgb(0)), old = SelectObject(mem, hb);
       try {

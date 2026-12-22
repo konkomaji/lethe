@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 (2026-12-23)
+
+### Fixed
+- The panel could crash with "A generic error occurred in GDI+". The animation springs became unstable when a frame was slow. They now use the exact critically damped formula, which stays stable at any frame rate.
+- A failed draw now skips one frame instead of closing Lethe.
+
 ## 1.0.0 (2026-12-23)
 
 First public release.
