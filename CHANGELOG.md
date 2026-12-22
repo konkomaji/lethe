@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0 — 2026-12-23
+## 1.0.0 (2026-12-23)
 
 First public release.
 
@@ -16,3 +16,5 @@ First public release.
 - Live write rate, per-harness attribution and a feed of large writes.
 - `scripts/lethe.ps1`: command-line report, all-drive scan and interactive eight-category cleaner.
 - Built-in self-test (`Lethe.exe --selftest`).
+- GitHub Actions: every push builds and self-tests Lethe. Every `v*` tag builds, tests, signs (when a certificate is set up), checksums and publishes a release with a build provenance attestation.
+- Version, product and publisher details in `Lethe.exe` (Explorer > Properties > Details).

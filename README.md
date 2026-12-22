@@ -1,16 +1,17 @@
 <p align="center">
-  <img src="docs/banner.png" alt="Lethe — Forgets the scratch. Keeps the memory." width="100%">
+  <img src="docs/banner.png" alt="Lethe: Forgets the scratch. Keeps the memory." width="100%">
 </p>
 
 <p align="center">
-  <a href="https://github.com/konkomaji/lethe/releases/latest"><img alt="Download" src="https://img.shields.io/badge/download-Lethe.exe-0A84FF?style=for-the-badge&logo=windows&logoColor=white"></a>
+  <a href="https://github.com/konkomaji/lethe/releases/latest"><img alt="Download" src="https://img.shields.io/badge/download-Lethe.zip-0A84FF?style=for-the-badge&logo=windows&logoColor=white"></a>
 </p>
 
 <p align="center">
   <img alt="Windows 10 | 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-1C1C1E?style=flat-square&logo=windows&logoColor=white">
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-none-30D158?style=flat-square">
   <img alt="RAM" src="https://img.shields.io/badge/RAM-~45%20MB-64D2FF?style=flat-square">
-  <img alt="Self-test" src="https://img.shields.io/badge/self--test-passing-30D158?style=flat-square">
+  <a href="https://github.com/konkomaji/lethe/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/konkomaji/lethe/ci.yml?branch=main&style=flat-square&label=CI"></a>
+  <a href="https://github.com/konkomaji/lethe/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/konkomaji/lethe?style=flat-square&color=0A84FF"></a>
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-FF9F0A?style=flat-square"></a>
   <a href="#research-basis"><img alt="12 papers" src="https://img.shields.io/badge/research-12%20arXiv%20papers-BF5AF2?style=flat-square"></a>
 </p>
@@ -26,7 +27,7 @@
 
 <br>
 
-<h2 align="center">Claude Code, Cursor and Codex are quietly filling your SSD.<br>Lethe stops it — without deleting a single chat.</h2>
+<h2 align="center">Claude Code, Cursor and Codex are quietly filling your SSD.<br>Lethe stops it, without deleting a single chat.</h2>
 
 <p align="center">
   Lethe is a free Windows tray app. It moves AI-agent temp files off your SSD, compresses chat history<br>
@@ -54,7 +55,7 @@ None of them deletes the leftovers. A study of the source code of eleven coding 
 These are real, public bug reports:
 
 - Claude Code temp files filled an entire disk: **771 GB, in a crash loop.** ([report](https://claudeissues.com/issue/46479-claude-code-fills-entire-disk-via-tmp-claude-uid-temp-files-771-gb-crash-loop))
-- On Windows, Claude Code left **32,900 native addon files — 159 GB — in %TEMP%.** ([report](https://claudeissues.com/issue/24274-bug-windows-napi-rs-native-addon-temp-files-never-cleaned-up-accumulating-100-gb))
+- On Windows, Claude Code left **32,900 native addon files (159 GB) in %TEMP%.** ([report](https://claudeissues.com/issue/24274-bug-windows-napi-rs-native-addon-temp-files-never-cleaned-up-accumulating-100-gb))
 - Cursor's `cursor-sandbox-cache` grew to **2.9 GB** and broke the shell with "Disk quota exceeded." ([forum](https://forum.cursor.com/t/cursor-fills-tmp-with-2-9-gb-cursor-sandbox-cache-causing-shell-disk-quota-exceeded-errors/168528))
 - A full disk can empty `~/.claude.json` and **wipe your settings and login.** ([report](https://claudeissues.com/issue/24207-bug-no-disk-space-management-claude-grows-unbounded-cascade-failure-destroys-set))
 
@@ -148,17 +149,17 @@ The classes come from the agentic file-system model in [2512.05470](#research-ba
 
 ## Install
 
-### Option A — download (recommended)
+### Option A: download (recommended)
 
 1. Open **[Releases](https://github.com/konkomaji/lethe/releases/latest)** and download `Lethe.zip`.
 2. Unzip it anywhere you keep apps, for example `C:\Apps\Lethe`. Keep the `fonts` and `scripts` folders next to `Lethe.exe`.
 3. Double-click **`Lethe.exe`**. The river icon appears in the tray (check the `^` overflow arrow).
 4. Optional: right-click the icon → **Start with Windows**.
 
-> Windows SmartScreen may warn on first run because the app is not code-signed.
-> Click **More info → Run anyway**, or build it yourself (Option B). The source is one folder of C#.
-
-### Option B — build from source (about 5 seconds)
+> Every release is built, tested and packaged by [GitHub Actions](https://github.com/konkomaji/lethe/actions/workflows/release.yml),
+> with SHA-256 checksums and a build provenance attestation ([how to verify](docs/signing.md#verify-a-release)).
+> If Windows SmartScreen warns on first run, click **More info**, then **Run anyway**, or build it yourself (Option B).
+### Option B: build from source (about 5 seconds)
 
 No SDK, no Visual Studio. Lethe compiles with the C# compiler that ships with every Windows 10 / 11.
 
@@ -423,7 +424,7 @@ Not yet. Lethe uses Windows features: NTFS junctions, WOF compression and perfor
 <summary><b>Which AI coding tools does Lethe support?</b></summary>
 
 Claude Code, Codex, Cursor, Gemini CLI / Antigravity, Windsurf, Continue, Aider, Cline, Copilot, Qwen, Kiro,
-OpenCode, Goose, and Playwright / Puppeteer / CDP browsers opened by agents. Adding another one takes a few lines —
+OpenCode, Goose, and Playwright / Puppeteer / CDP browsers opened by agents. Adding another one takes a few lines:
 see [CONTRIBUTING.md](CONTRIBUTING.md).
 </details>
 
@@ -439,10 +440,10 @@ see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Roadmap
 
-- [ ] **Lifetime learner** — learn how long each folder's files live and suggest router rules ([2611.06461](#research-basis)).
-- [ ] **Write budget** — a daily SSD write budget per harness, with an amber alert.
-- [ ] **RAM scratch tier** — optional RAM-backed scratch, so short-lived files never reach flash.
-- [ ] **More harnesses** — Windsurf, Kiro, OpenCode scratch locations in the router.
+- [ ] **Lifetime learner:** learn how long each folder's files live and suggest router rules ([2611.06461](#research-basis)).
+- [ ] **Write budget:** a daily SSD write budget per harness, with an amber alert.
+- [ ] **RAM scratch tier:** optional RAM-backed scratch, so short-lived files never reach flash.
+- [ ] **More harnesses:** Windsurf, Kiro, OpenCode scratch locations in the router.
 
 <br>
 
@@ -455,7 +456,7 @@ Lethe's design draws on these papers. BibTeX for all of them: [`docs/references.
 
 1. **FDP: The Data Placement Promise of Modern NVMe SSDs.** arXiv:[2610.02676](https://arxiv.org/abs/2610.02676), 2026.<br><sub>Lifetime separation brings write amplification from ~3 to ~1.</sub>
 2. **Towards Efficient Flash Caches with Emerging NVMe Flexible Data Placement SSDs.** arXiv:[2503.11665](https://arxiv.org/abs/2503.11665), 2025.<br><sub>A write amplification of 2 roughly halves flash lifetime.</sub>
-3. **eBPF-Driven Adaptive Lifetime-Aware Data Placement for Shared FDP SSDs.** arXiv:[2611.06461](https://arxiv.org/abs/2611.06461), 2026.<br><sub>Lifetimes must be learned at runtime — basis of the planned lifetime learner.</sub>
+3. **eBPF-Driven Adaptive Lifetime-Aware Data Placement for Shared FDP SSDs.** arXiv:[2611.06461](https://arxiv.org/abs/2611.06461), 2026.<br><sub>Lifetimes must be learned at runtime. This is the basis of the planned lifetime learner.</sub>
 4. **Valet: Efficient Data Placement on Modern SSDs.** arXiv:[2501.00977](https://arxiv.org/abs/2501.00977), 2025.<br><sub>Clustering data with similar lifetimes improves endurance.</sub>
 
 </details>
@@ -478,7 +479,7 @@ Lethe's design draws on these papers. BibTeX for all of them: [`docs/references.
 
 ## Contributing
 
-Contributions are welcome — new harness locations, better attribution, translations, design polish.
+Contributions are welcome: new harness locations, better attribution, translations, design polish.
 Read **[CONTRIBUTING.md](CONTRIBUTING.md)** first: it explains the build, the self-test, and the one rule that is
 never negotiable (memory and transcripts are never deleted).
 

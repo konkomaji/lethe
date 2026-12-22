@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        shell: cmd
+        run: .\build.cmd
+
+      - name: Self-test
+        shell: pwsh
+        run: |
+          $p = Start-Process .\Lethe.exe -ArgumentList '--selftest' -Wait -PassThru
+          Get-Content selftest.txt
+          if ($p.ExitCode -ne 0) { throw "Self-test failed (exit $($p.ExitCode))" }
+
+      - name: Docs style (no em dashes)
+        shell: pwsh
+        run: |
+          $hits = Get-ChildItem -Recurse -Include *.md,*.cff,*.yml | Select-String -Pattern ([char]0x2014)
+          if ($hits) { $hits | ForEach-Object { "$($_.Path):$($_.LineNumber)" }; throw "Em dash found. Use a colon, comma or parentheses." }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Lethe-${{ github.sha }}
+          path: |
+            Lethe.exe
+            selftest.txt
